@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChartForge | Ultimate Chart Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-chart-pie"></i> ChartForge
+            </div>
+            
+            <div class="section-title">Chart Type</div>
+            <select id="chartTypeSelector" class="full-width-input">
+                <optgroup label="Basic">
+                    <option value="bar">Bar Chart</option>
+                    <option value="line">Line Chart</option>
+                    <option value="pie">Pie Chart</option>
+                    <option value="doughnut">Donut Chart</option>
+                </optgroup>
+                <optgroup label="Complex">
+                    <option value="radar">Radar Chart</option>
+                    <option value="polarArea">Polar Area</option>
+                    <option value="scatter">Scatter Plot</option>
+                    <option value="bubble">Bubble Chart</option>
+                </optgroup>
+                <optgroup label="Advanced (Simulated)">
+                    <option value="mixed">Mixed (Bar + Line)</option>
+                    <option value="horizontalBar">Horizontal Bar</option>
+                </optgroup>
+            </select>
+
+            <div class="section-title">Data Source</div>
+            <div class="data-controls">
+                <button id="demoDataBtn" class="btn btn-secondary"><i class="fa-solid fa-magic"></i> Load Demo</button>
+                <label for="csvUpload" class="btn btn-secondary"><i class="fa-solid fa-file-csv"></i> Upload CSV</label>
+                <input type="file" id="csvUpload" accept=".csv" hidden>
+            </div>
+
+            <div class="section-title">Appearance</div>
+            <div class="control-group">
+                <label>Theme Color</label>
+                <input type="color" id="colorPicker" value="#3498db">
+            </div>
+            <div class="control-group">
+                <label>Background</label>
+                <input type="color" id="bgColorPicker" value="#ffffff">
+            </div>
+             <div class="control-group">
+                <label>Show Grid</label>
+                <input type="checkbox" id="gridToggle" checked>
+            </div>
+
+            <div class="section-title">Saved Charts</div>
+            <div id="savedChartsList" class="saved-list">
+                </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="chart-meta">
+                    <input type="text" id="chartTitleInput" placeholder="Enter Chart Title..." value="Monthly Sales Data">
+                </div>
+                <div class="actions">
+                    <button id="themeToggle" class="btn-icon" title="Toggle Dark Mode"><i class="fa-solid fa-moon"></i></button>
+                    <button id="saveLocalBtn" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+                    <div class="dropdown">
+                        <button class="btn btn-success dropbtn"><i class="fa-solid fa-download"></i> Export</button>
+                        <div class="dropdown-content">
+                            <a href="#" id="exportPNG">PNG Image</a>
+                            <a href="#" id="exportJPG">JPG Image</a>
+                            <a href="#" id="exportPDF">PDF Document</a>
+                            <a href="#" id="exportJSON">JSON Config</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="canvas-wrapper" id="captureArea">
+                <canvas id="mainChart"></canvas>
+            </div>
+
+            <section class="data-editor">
+                <div class="editor-header">
+                    <h3>Data Editor</h3>
+                    <button id="addRowBtn" class="btn-small"><i class="fa-solid fa-plus"></i> Add Row</button>
+                </div>
+                <div class="table-container">
+                    <table id="dataTable">
+                        <thead>
+                            <tr>
+                                <th>Label (X-Axis)</th>
+                                <th>Value (Y-Axis)</th>
+                                <th>Remove</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+          </html>
